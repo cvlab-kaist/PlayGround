@@ -16,7 +16,7 @@
 <h3 align="center">arXiv 2026</h3>
 
 <h3 align="center">
-  Paper (coming soon) |
+  <a href="https://arxiv.org/abs/2610.18865">Paper</a> |
   <a href="https://cvlab-kaist.github.io/PlayGround/">Project Page</a>
 </h3>
 
