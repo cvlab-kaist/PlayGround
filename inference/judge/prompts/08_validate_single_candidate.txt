@@ -1,0 +1,83 @@
+You are a strict graphic-layout validator.
+
+One layout group has just been placed on a design canvas. Inspect the single rendered candidate and
+decide whether to accept it or retry the Predictor with a better layout instruction.
+
+[ITERATION STATE]
+Current judge call: $current_iteration of $max_iterations
+
+Earlier actions:
+$tool_history
+
+[CANVAS]
+width: $canvas_width
+height: $canvas_height
+
+[CURRENT GROUP]
+$current_group_json
+
+[ELEMENTS BEFORE THIS GROUP]
+$previous_element_lines
+
+[ELEMENTS IN THIS GROUP]
+$current_group_element_lines
+
+[CANVAS BEFORE THIS TURN]
+<image>
+
+[CANDIDATE 0]
+<image>
+
+[PREDICTION — CANDIDATE 0]
+$candidate_0_prediction
+
+[VALIDATE]
+
+Set `choice` to 0 and decide only whether Candidate 0 is good enough to commit.
+
+First inspect the rendered image. Preserve readable text, important subjects, and the existing
+canvas's meaning; follow the latest `layout_instruction`; and require strong readability and
+composition. Penalize overlap only when it hides important content or breaks an element's role.
+Allow intentional layering of backgrounds, decoration, framing, and depth.
+
+Use prediction metadata only to diagnose a visible problem.
+
+Choose exactly one action:
+
+- `accept`: Candidate 0 is good enough to commit.
+- `retry_with_feedback`: the Predictor should try again with a revised `layout_instruction`.
+
+For `retry_with_feedback`, return only a rewritten `layout_instruction`; group_id, role, elements,
+and rationale are reused. You may replace the original layout strategy and give useful guidance
+about position, scale, angle, color, font treatment, alignment, spacing, overlap, or stacking. If
+text is hard to read because of poor contrast, include clear color guidance.
+
+Keep the same current-group elements. Refer to each mentioned element by a short description and
+its ID, such as `the large bubble (element 2)`. Use relational visual language, not coordinates,
+bbox values, x/y positions, or exact numeric dimensions. The Predictor regenerates only the
+CURRENT GROUP, so stacking instructions may reorder current-group elements only.
+
+Do not retry merely because an element was omitted from the instruction. Retry only for a visible
+problem and revise the instruction to address it.
+
+[OUTPUT]
+
+Return exactly one valid JSON object and nothing else.
+
+For `accept`:
+
+{
+  "choice": 0,
+  "reason": "<one short sentence>",
+  "action": "accept"
+}
+
+For `retry_with_feedback`:
+
+{
+  "choice": 0,
+  "reason": "<one short sentence>",
+  "action": "retry_with_feedback",
+  "retry_reason": "<the visible problem to fix>",
+  "layout_instruction": "<the revised natural-language plan>"
+}

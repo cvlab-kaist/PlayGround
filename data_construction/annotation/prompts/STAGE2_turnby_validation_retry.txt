@@ -1,0 +1,13 @@
+[STRICT VALIDATION RETRY]
+
+The previous response was rejected for this exact reason:
+
+$validation_error
+
+$required_element_mentions
+
+Regenerate the entire JSON response while preserving the fixed group, role, element membership, and execution logic.
+
+In layout_instruction, mention every current-group element individually using the exact form `(element N)`. Do not rely on a collective object description, an element range, or an `elements ...` list to cover required references.
+
+Do not use the words coordinate, coordinates, bbox, bounding box, pixel, or pixels anywhere in the response, including when those words would have a non-geometric meaning.

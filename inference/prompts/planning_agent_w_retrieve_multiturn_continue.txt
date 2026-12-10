@@ -1,0 +1,16 @@
+Continue the same sequential planning conversation.
+All prior assistant turn plans are validated and immutable.
+
+[CURRENT CANVAS AFTER PREVIOUS TURNS]
+$current_canvas_image
+
+The image above is the cumulative rendered state after all prior turn plans.
+Treat all existing placements as fixed and plan only the next group relative to them.
+
+[REMAINING IMMUTABLE ELEMENT INVENTORY]
+$remaining_element_lines
+
+Select exactly one dependency-ready group using only remaining elements.
+Do not reuse, modify, or reassign any previously planned element, and do not expose any later group.
+
+Return exactly one valid JSON object following the same `turn_plan` schema established in the initial instruction. Do not use Markdown or output any extra content.

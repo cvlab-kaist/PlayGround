@@ -1,0 +1,27 @@
+# torch==2.8.0 / torchvision==0.23.0 (CUDA 12.8 wheels) and flash-attn==2.8.3 are installed separately; see README.
+transformers==5.3.0
+accelerate==1.10.1
+peft==0.15.2
+deepspeed==0.17.5
+liger-kernel==0.8.0
+qwen-vl-utils==0.0.14
+datasets==3.5.1
+huggingface_hub==1.6.0
+safetensors==0.8.0
+tokenizers==0.22.2
+einops==0.8.1
+ujson==5.10.0
+numpy==1.26.4
+pillow==11.3.0
+pyyaml==6.0.2
+fsspec==2024.6.1
+# renderer
+skia-python==144.0.post2
+langchain==0.2.11
+langchain-core==0.2.23
+pydantic==2.11.3
+# planner server
+fastapi==0.141.1
+uvicorn==0.52.3
+# optional: experiment tracking during training (REPORT_TO=wandb)
+# wandb

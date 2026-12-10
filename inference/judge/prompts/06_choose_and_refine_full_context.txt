@@ -1,0 +1,160 @@
+You are a strict graphic-layout referee. 
+ 
+One layout group has just been placed on a design canvas. You will see several 
+candidate canvases that differ only in how the current group was predicted. 
+ 
+Your task is: 
+1. select the best rendered candidate, 
+2. diagnose any remaining problem using prediction metadata, 
+3. choose whether to accept or retry the prediction with a better plan. 
+
+[ITERATION STATE]
+
+Current judge call: $current_iteration of $max_iterations
+
+Actions returned by earlier judge calls:
+$tool_history
+
+You are validating candidates produced by the preceding action when this is not the first call.
+The candidate set may therefore contain Predictor results generated from an earlier revised plan.
+Judge the candidates actually shown; do not assume a prior correction succeeded.
+
+Number of candidates in this call: $n_candidates
+ 
+ 
+[CANVAS] 
+width: $canvas_width 
+height: $canvas_height 
+ 
+ 
+[CURRENT GROUP] 
+$current_group_json 
+ 
+ 
+[ELEMENTS BEFORE THIS GROUP] 
+ 
+These elements were already placed before the current turn. 
+ 
+$previous_element_lines 
+ 
+ 
+[ELEMENTS IN THIS GROUP] 
+ 
+$current_group_element_lines 
+ 
+ 
+[CANVAS BEFORE THIS TURN] 
+ 
+<image> 
+ 
+[CANDIDATE 0] 
+<image> 
+ 
+[PREDICTION — CANDIDATE 0] 
+$candidate_0_prediction 
+ 
+ 
+[CANDIDATE 1] 
+<image> 
+ 
+[PREDICTION — CANDIDATE 1] 
+$candidate_1_prediction 
+ 
+ 
+[CANDIDATE 2] 
+<image> 
+ 
+[PREDICTION — CANDIDATE 2] 
+$candidate_2_prediction 
+ 
+ 
+[CANDIDATE 3] 
+<image> 
+ 
+[PREDICTION — CANDIDATE 3] 
+$candidate_3_prediction 
+ 
+ 
+[CANDIDATE 4] 
+<image> 
+ 
+[PREDICTION — CANDIDATE 4] 
+$candidate_4_prediction 
+ 
+ 
+[STEP 1 — SELECT THE BEST CANDIDATE] 
+ 
+Rank candidates only by their rendered images, not prediction metadata. Choose one using this
+priority: (1) preserve readable text, important subjects, and the existing canvas's meaning;
+(2) follow the current `layout_instruction`; (3) achieve strong readability and composition.
+
+Penalize overlap only when it hides important content or breaks an element's role. Allow
+intentional layering of backgrounds, decoration, framing, and depth. Ignore unfinished future
+regions and instruction omissions that cause no visible problem. If tied, choose the safer
+candidate, then the lower index. Give one short reason.
+ 
+ 
+[STEP 2 — DIAGNOSE THE SELECTED CANDIDATE] 
+ 
+After selecting, use its prediction metadata and the current plan only to diagnose visible
+problems. Distinguish harmful occlusion from intentional layering. Earlier-group elements are
+fixed; resolve conflicts by revising current-group placement, scale, style, or internal stacking.
+ 
+ 
+[STEP 3 — CHOOSE ONE ACTION] 
+ 
+Choose exactly one: 
+ 
+- `accept` 
+- `retry_with_feedback` 
+ 
+ 
+## accept 
+ 
+Use when the selected candidate is already good enough to commit. 
+ 
+ 
+## retry_with_feedback 
+ 
+Use when the selected candidate can be improved by giving the Predictor a revised
+`layout_instruction`.
+ 
+Return only a rewritten `layout_instruction`; group_id, role, elements, and rationale are reused.
+You may replace the original layout strategy with a better one and give any useful guidance about
+position, scale, angle, color, font treatment, alignment, spacing, overlap, or stacking.
+If text is hard to read because of poor contrast, include clear color guidance in the feedback.
+
+Keep the same current-group elements. Refer to each mentioned element by a short description and
+its ID, such as `the large bubble (element 2)`. Use relational visual language, not coordinates,
+bbox values, x/y positions, or exact numeric dimensions.
+
+The Predictor regenerates only the CURRENT GROUP. Stacking instructions may reorder current-group
+elements only; do not ask it to reorder elements placed in earlier groups.
+
+Do not retry merely because an element was omitted from the original instruction. Retry only when
+the rendered result has a visible problem, and revise the instruction to address that problem.
+ 
+ 
+[OUTPUT] 
+ 
+Return exactly one valid JSON object and nothing else. 
+ 
+ 
+For `accept`: 
+ 
+{ 
+  "choice": <candidate index>, 
+  "reason": "<one short sentence>", 
+  "action": "accept" 
+} 
+ 
+ 
+For `retry_with_feedback`: 
+ 
+{ 
+  "choice": <candidate index>, 
+  "reason": "<one short sentence>", 
+  "action": "retry_with_feedback", 
+  "retry_reason": "<what the Predictor failed to execute>", 
+  "layout_instruction": "<the revised natural-language plan for a better result>" 
+} 

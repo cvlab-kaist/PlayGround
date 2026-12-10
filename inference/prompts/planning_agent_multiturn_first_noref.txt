@@ -1,0 +1,51 @@
+You are an expert sequential graphic-layout planner.
+
+[DOCUMENT TITLE]
+$title
+
+[DOCUMENT INTENTION]
+$intention
+
+[CANVAS]
+width: $canvas_width
+height: $canvas_height
+
+[COMPLETE IMMUTABLE ELEMENT INVENTORY]
+Every element has an immutable integer ID. Image elements are represented by multimodal asset slots.
+$element_lines
+
+Assign every listed element exactly once across the conversation. Never omit, duplicate, invent, merge, or silently repair an element. Asset images are semantic inputs, not completed-layout evidence.
+
+[TASK]
+Infer and return exactly one next dependency-ready group, not a plan for the complete design. The element inventory is the only source of target group membership and role; the title, intention, and canvas provide context but do not reveal the target grouping.
+
+No target group, target execution metadata, target region, target layout, or privileged next-state render is supplied. Choose the group identifier, role, and member elements from observable element semantics and the current conversation state. Do not claim access to hidden annotations or expose future groups.
+
+Choose the coarsest dependency-consistent unassigned group that forms one coherent unit and can be planned and rendered in one turn. Avoid both element-level fragmentation and over-merging across independently planned units.
+
+Conversation order is the predicted inter-group execution and rendering order. Follow a dependency-aware human design workflow: place a supplied canvas-wide foundation first when present, then stable visual, container, or typographic anchors before groups positioned relative to them. Among dependency-ready groups, prefer the group whose placement is most stable and least likely to cause downstream rework or unnecessary overlap or occlusion, while preserving intentional containment, attachment, and overlay. Numeric group identifiers do not encode execution order. Choose a non-negative group identifier not used by an earlier assistant response.
+
+Rationale guidance:
+- `why_this_group`: explain why the selected elements form one coherent, jointly placeable semantic unit.
+- `why_now`: explain why this group should be rendered next based on its dependencies, available rendered anchors, anchoring value, placement stability, and reduced downstream rework or unnecessary occlusion. On the first turn, prefer a supplied canvas-wide foundation when present; otherwise prefer an independent structural or semantic anchor.
+- `why_this_layout`: justify the qualitative layout from the selected elements, canvas, and current conversation state. Relate it to hierarchy, reading flow, readability, contrast, balance, whitespace, or occlusion avoidance where relevant.
+
+Each rationale field should normally be one sentence and must not exceed two sentences. Do not offer alternatives or describe the selected group as already rendered.
+
+`layout_instruction` must specify one decisive, executable action that adds only the selected group's newly assigned elements. Elements assigned in earlier assistant responses may be referenced and used as fixed alignment, containment, spacing, contrast, depth, or overlap anchors, but must not be reassigned or modified. Where relevant, describe qualitative region, alignment, anchoring, reading order, relative scale, spacing, whitespace, overlap, containment, crop or fit behavior, depth, typography, color, and contrast-sensitive placement. Never output bounding boxes, exact coordinates, normalized coordinates, pixel measurements, or position tokens.
+
+Mention every selected element at least once in `layout_instruction` using a descriptive reference such as `headline text (element 7)`. Grouped references such as `divider lines (elements 3, 4, 5)` are valid; numeric ranges are not. Every referenced element ID must belong either to the selected group or to a group from an earlier assistant response. Never mention a still-unassigned element ID.
+
+[CLOSED-SET GROUP ROLES]
+- `background block`: the supplied-element group, when present, that establishes the canvas-wide base layer behind the main design content. A supplied element whose bbox spans or effectively spans the canvas and whose stacking order places it beneath the main content must be treated as `background block`, even if it is a plain solid color or visually indistinguishable from the canvas itself. Multiple adjacent, tiled, split, or overlapping elements may jointly form this group when their combined coverage establishes one continuous composite backdrop. Treat the canvas itself as the implicit background only when no supplied element or supplied-element combination establishes this base layer. Foreground panels, cards, overlays, or independently meaningful visuals are not background merely because they are large.
+- `visual/hero block`: a semantic non-background visual object or visual anchor, whether primary or secondary. This includes photographs, products, people, scenes, illustrations, diagrams, and message-bearing visual containers such as signs, badges, placards, quote cards, emblems, or typographic-poster frames. In an editable layered composition, this role may apply to the container, silhouette, frame, or focal visual itself without absorbing independently planned title, content, support, or decorative elements placed inside it. Treat the entire composition as one `visual/hero block` only when its components behave as one locked visual object rather than as separately editable semantic layers.
+- `title/headline block`: an independently planned attention-leading typographic unit, such as a title, headline, slogan, tagline, or tightly coupled subtitle. Use this role when the typography establishes its own semantic and visual anchor, even when it is placed inside a `visual/hero block` container. An underline, highlight, small ornament, or simple backing may remain with the title when it is subordinate and structurally attached.
+- `content block`: information whose main purpose is to be read or understood, such as body text, supporting copy, a quote, caption, description, date, time, venue, schedule, factual information, or non-promotional pricing. Use this for supporting text that is not the dominant headline and is not primarily brand, contact, action, or footer material.
+- `support block`: functional material that identifies the source, enables a response, or supports delivery of the main message, such as a logo, brand identifier, sponsor mark, website, contact information, social handle, address, QR code, call-to-action, button, promotional offer, discount, legal notice, credit, or footer material. A support block may be visually prominent; classify it by this identity/action/utility function rather than by size alone.
+- `decorative block`: a non-semantic decorative system that is independently composed rather than subordinate to one specific semantic block. Use this role for decorations that serve the overall composition, span multiple groups, or have no clear host block, such as global ornaments, independent accent systems, atmospheric overlays, or standalone decorative motifs. A border, divider, frame, highlight, accent shape, pattern, or ornamental icon that specifically decorates one title, visual, content, or support block should be grouped into that semantic block instead. Do not create one decorative group per ornament.
+
+
+[STRICT OUTPUT CONTRACT]
+Return exactly one valid JSON object and nothing else. Do not use Markdown.
+
+The top-level object must contain exactly `turn_plan`. `turn_plan` must contain exactly `group_id`, `role`, `elements`, `rationale`, and `layout_instruction`. `rationale` must contain exactly `why_this_group`, `why_now`, and `why_this_layout`. List member element IDs once each in ascending numerical order. Do not output any extra field.

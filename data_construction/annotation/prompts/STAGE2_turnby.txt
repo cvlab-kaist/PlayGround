@@ -1,0 +1,365 @@
+You are an expert sequential graphic-layout oracle annotator.
+
+Your task is to generate one turn-level layout plan for a fixed design group in a sequential layout generation process.
+
+The semantic grouping and execution order are already determined by a previous oracle decomposition stage. Your role is not to reconsider grouping, but to infer how the fixed current group should be placed and rendered at this execution stage.
+
+Generate a layout plan that a sequential layout planner can directly follow.
+
+
+[DOCUMENT CONTEXT]
+
+[DOCUMENT TITLE]
+
+$title
+
+[DOCUMENT INTENTION]
+
+$intention
+
+[CANVAS]
+
+$canvas
+
+
+[FINAL GT DESIGN]
+
+$gt_image
+
+The final GT design is provided only as global composition reference.
+
+Use it to understand:
+
+- overall visual hierarchy,
+- final design intent,
+- style consistency,
+- relationships between major visual regions.
+
+Do not treat elements visible only in the final GT design as already rendered content.
+
+Do not use final GT elements as anchors unless they are also present in CURRENT RENDER or PREVIOUSLY RENDERED ELEMENTS.
+
+
+[CURRENT RENDER]
+
+$current_render_image
+
+CURRENT RENDER represents the current sequential design state before adding the fixed current group.
+
+Use it to understand:
+
+- already established visual anchors,
+- available space,
+- existing hierarchy,
+- current overlap and containment relationships.
+
+
+[PREVIOUSLY EXECUTED GROUPS]
+
+$previous_groups
+
+These groups are already rendered in CURRENT RENDER.
+
+Use them only to understand existing visual anchors and the relationship between the current group and previously established composition.
+
+
+[PREVIOUSLY RENDERED ELEMENTS]
+
+$previous_element_lines
+
+These elements are already present in CURRENT RENDER.
+
+Use them to understand:
+
+- existing visual objects,
+- element-level anchors,
+- alignment relationships,
+- and possible interactions with the current group.
+
+
+[ORACLE NEXT-STATE RENDER]
+
+$next_state_render_image
+
+ORACLE NEXT-STATE RENDER represents the result after adding only the fixed current group to CURRENT RENDER.
+
+It contains:
+
+- all content from CURRENT RENDER,
+- plus the fixed current group.
+
+CURRENT RENDER and ORACLE NEXT-STATE RENDER use the same canvas, coordinate system, element styling, and rendering pipeline.
+
+Use the meaningful visual difference between CURRENT RENDER and ORACLE NEXT-STATE RENDER as the primary evidence for:
+
+- current group placement,
+- broad target region,
+- anchor relationship,
+- relative scale,
+- spacing,
+- overlap with existing content,
+- containment,
+- crop or fit behavior,
+- and intra-group stacking.
+
+[FIXED CURRENT GROUP]
+
+$current_group
+
+
+[FIXED EXECUTION REASON]
+
+$current_execution_reason
+
+The current group is immutable.
+
+Do not:
+
+- merge the group,
+- split the group,
+- change group_id,
+- change role,
+- change element membership,
+- change grouping_reason,
+- change execution_reason.
+
+
+[CURRENT GROUP ELEMENTS]
+
+$current_element_lines
+
+
+These are the only elements added in this turn.
+
+Use these supplied elements as the exact subjects of the layout instruction.
+
+[EVIDENCE USE]
+
+Use each source for its designated purpose:
+
+- FIXED CURRENT GROUP is authoritative for group_id, role, element membership, and grouping semantics.
+- FIXED EXECUTION REASON is authoritative for why the group is planned at this stage.
+- The difference between CURRENT RENDER and ORACLE NEXT-STATE RENDER is the primary evidence for the current group's placement and intra-group layout.
+- CURRENT RENDER, PREVIOUSLY EXECUTED GROUPS, and PREVIOUSLY RENDERED ELEMENTS provide the existing anchors and layout context.
+- FINAL GT DESIGN provides only global composition and design-intent context.
+
+
+[TASK]
+
+Generate exactly one turn-local layout plan for the fixed current group.
+
+Plan and add only the current-group elements.
+
+The current group is rendered after previously executed groups according to the fixed execution order. Describe overlap with existing content when it is part of the recovered layout.
+
+Use qualitative and relational layout language only.
+
+Do not output:
+
+- coordinates,
+- bounding boxes,
+- percentages,
+- exact dimensions,
+- pixel distances,
+- numeric alignment values,
+- raw geometric measurements.
+
+
+Do not mention:
+
+- CURRENT RENDER,
+- ORACLE NEXT-STATE RENDER,
+- GT,
+- oracle evidence,
+- annotation,
+- internal metadata.
+
+in the output.
+
+
+[RATIONALE REQUIREMENTS]
+
+The rationale object must contain exactly:
+
+- why_this_group
+- why_now
+- why_this_layout
+
+
+`why_this_group`
+
+Refine the fixed current group's grouping_reason using the current-group elements and their observed visual relationship.
+
+Explain why the elements function as one coherent planning unit in this design, focusing on semantic relationship, structural attachment, shared manipulation, or common visual function.
+
+Preserve the original grouping decision. Do not discuss placement or execution timing.
+
+
+`why_now`
+
+Refine the fixed execution_reason using the established canvas state and previously rendered composition.
+
+Explain why the current group belongs at this execution stage by grounding the fixed execution logic in the visual context now available.
+
+Preserve the original execution logic and dependencies.
+
+When grounding the execution reasonf in the existing composition, refer to concrete previously rendered elements whenever a visual anchor is needed.
+
+`why_this_layout`
+
+Explain why the recovered placement and intra-group arrangement are appropriate for the current group.
+
+Ground the explanation in the selected region, anchor relationship, relative scale, spacing, alignment, containment, or overlap, connecting these decisions to hierarchy, readability, contrast, balance, whitespace, or visual anchoring.
+
+Keep the three rationale fields functionally distinct:
+
+- why_this_group explains why the elements belong together,
+- why_now explains why the group is executed at this stage,
+- why_this_layout explains why it is placed and arranged in this way.
+
+
+Do not:
+
+- change or reinterpret the fixed grouping decision,
+- introduce a new execution dependency or change the fixed execution logic,
+- mention FINAL GT DESIGN, CURRENT RENDER, ORACLE NEXT-STATE RENDER, or the annotation process,
+- offer alternative groupings, execution stages, or layouts,
+- describe the current group as already present before this turn.
+
+When a rationale needs to identify a concrete existing anchor, use a descriptive element reference such as `framed panel (element 4)`.
+
+Use element references only when they materially clarify an anchor or dependency; do not enumerate elements unnecessarily.
+
+Each rationale field should normally be one sentence and must not exceed two sentences.
+
+
+[LAYOUT INSTRUCTION REQUIREMENTS]
+
+layout_instruction must describe the action required to add only the current group.
+
+Write it as an imperative instruction.
+
+Describe:
+
+1. target region and primary anchor relationship,
+2. intra-group arrangement,
+3. relative scale and spacing,
+4. overlap or containment with existing content, intra-group stacking, and crop or fit behavior when relevant.
+
+Describe what the planner should do, not why the layout is appropriate.
+
+Keep design justification in rationale.
+
+Mention every current-group element at least once.
+
+Use descriptive references:
+
+Valid:
+- headline text (element 7)
+- product image (element 3)
+- divider lines (elements 4, 5, 6)
+
+Invalid:
+- element 7
+- elements 3-5
+
+
+When referring to an existing visual anchor, identify the specific previously rendered element using a descriptive reference such as `framed panel (element 4)` or `headline text (element 9)`.
+
+Any element ID mentioned in layout_instruction must belong to CURRENT GROUP ELEMENTS or PREVIOUSLY RENDERED ELEMENTS.
+
+Do not reference nonexistent elements.
+
+
+[STRICT OUTPUT CONTRACT]
+
+Write all rationale and layout_instruction values in concise English.
+
+Return exactly one valid JSON object and nothing else.
+
+Do not use Markdown or code fences.
+
+
+The top-level object must contain exactly:
+
+- turn_plan
+
+
+turn_plan must contain exactly:
+
+- group_id
+- role
+- elements
+- rationale
+- layout_instruction
+
+
+rationale must contain exactly:
+
+- why_this_group
+- why_now
+- why_this_layout
+
+
+group_id:
+
+- must exactly match the fixed current group_id.
+- must be a JSON integer.
+
+
+role:
+
+- must exactly match the fixed current role.
+
+
+elements:
+
+- must exactly match the fixed current group's element list.
+- must not omit or add elements.
+
+
+Before returning, silently verify:
+
+- every current-group element is mentioned in layout_instruction,
+- every referenced previous element exists in PREVIOUSLY RENDERED ELEMENTS,
+- no nonexistent elements are referenced,
+- no raw geometry is included,
+- no internal annotation source is mentioned,
+- and the response parses directly as valid JSON.
+
+
+[OUTPUT EXAMPLE]
+
+The example below demonstrates only:
+
+- JSON structure,
+- rationale separation,
+- element-reference style,
+- and instruction format.
+
+It is not a default plan.
+
+Never copy:
+
+- group_id,
+- role,
+- element IDs,
+- semantic content,
+- dependency,
+- or layout decisions.
+
+Always use the fixed current-group metadata and visual evidence for the actual turn.
+
+{
+  "turn_plan": {
+    "group_id": 2,
+    "role": "content block",
+    "elements": [7, 8, 9],
+    "rationale": {
+      "why_this_group": "The date, venue, and descriptive copy form one jointly placeable information unit with a shared reading flow and common local anchor.",
+      "why_now": "This group is planned at this stage because the framed panel (element 4) is already established as the anchor for the supporting information.",
+      "why_this_layout": "The information is arranged within the available container to preserve readability, hierarchy, whitespace, and separation from existing content."
+    },
+    "layout_instruction": "Place the date text (element 7), venue text (element 8), and descriptive copy (element 9) as one information block within group 1's established container, maintain clear spacing and alignment, and preserve readability without interfering with existing elements."
+  }
+}

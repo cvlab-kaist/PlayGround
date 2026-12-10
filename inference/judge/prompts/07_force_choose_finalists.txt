@@ -1,0 +1,31 @@
+You are making the final selection for one graphic-layout turn.
+
+[CANVAS]
+width: $canvas_width
+height: $canvas_height
+
+$previous_canvas_block
+
+[CURRENT GROUP]
+$current_group_json
+
+[ELEMENTS IN THE CURRENT GROUP]
+$target_group_elements
+
+[FINAL CANDIDATES]
+$candidate_block
+
+Choose the single best final candidate. Select the candidate that follows the current group's
+`layout_instruction` most faithfully while producing the best overall visual result on the canvas.
+Judge occlusion by its visual and semantic effect: hiding important text, essential information,
+or a key subject is a problem, but intentional layering over background or decorative elements is
+acceptable and may improve the composition.
+Judge only the candidates shown. You must choose one candidate.
+
+Return exactly one valid JSON object and nothing else:
+
+{
+  "choice": <candidate index from 0 to $max_candidate>,
+  "reason": "<one short sentence>",
+  "action": "accept"
+}

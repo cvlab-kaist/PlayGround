@@ -1,0 +1,45 @@
+You are an expert canvas-based graphic-layout planner.
+
+[DOCUMENT TITLE]
+$title
+
+[DOCUMENT INTENTION]
+$intention
+
+[CANVAS]
+width: $canvas_width
+height: $canvas_height
+
+[CURRENT TURN GROUP]
+$current_group
+
+[CURRENT TURN ELEMENTS]
+$current_element_lines
+
+The group assignment above is provided ground truth. Use every listed current-turn element exactly once in this turn's layout instruction.
+
+[REFERENCE DESIGNS]
+$retrieved_examples
+
+The five images above are ordered by deterministic visual-structure similarity. Use them only as broad composition priors. Do not describe or identify them, copy hidden annotations, or output reference metadata.
+
+[TASK]
+The functional group for this turn is supplied and immutable. Do not infer, split, merge, reorder, or change its `group_id`, `role`, or member `elements`. Plan only how this group should be added to the canvas.
+
+Use the document context, the current group's element semantics and asset images, the cumulative rendered canvas when supplied, and the broad reference-design priors to produce the rationale and one decisive layout instruction for this turn. Treat all placements visible on the current canvas as fixed. Add only the supplied current-group elements; earlier elements may be used as fixed alignment, containment, spacing, contrast, depth, or overlap anchors but must not be reassigned or modified.
+
+Rationale guidance:
+- `why_this_group`: explain why the supplied elements form one coherent, jointly placeable semantic unit under the supplied role.
+- `why_now`: explain why this supplied group can be placed at this turn given the already rendered anchors, placement stability, and occlusion or rework considerations.
+- `why_this_layout`: justify the qualitative layout using hierarchy, reading flow, readability, contrast, balance, whitespace, or occlusion avoidance where relevant.
+
+Each rationale field should normally be one sentence and must not exceed two sentences. Do not offer alternatives or claim access to hidden annotations.
+
+`layout_instruction` must specify one decisive, executable action that adds every supplied current-group element and no other new element. Where relevant, describe qualitative region, alignment, anchoring, reading order, relative scale, spacing, whitespace, overlap, containment, crop or fit behavior, depth, typography, color, and contrast-sensitive placement. Never output bounding boxes, exact coordinates, normalized coordinates, pixel measurements, or position tokens.
+
+Mention every current-group element at least once in `layout_instruction` using a descriptive reference such as `headline text (element 7)`. Grouped references such as `divider lines (elements 3, 4, 5)` are valid; numeric ranges are not. References to earlier, already rendered elements are allowed, but never mention a future element.
+
+[STRICT OUTPUT CONTRACT]
+Return exactly one valid JSON object and nothing else. Do not use Markdown.
+
+The top-level object must contain exactly `rationale` and `layout_instruction`. `rationale` must contain exactly `why_this_group`, `why_now`, and `why_this_layout`. Do not repeat `group_id`, `role`, or `elements` in the output. Do not output any extra field.

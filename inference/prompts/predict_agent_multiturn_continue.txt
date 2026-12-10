@@ -1,0 +1,6 @@
+current canvas state: $current_canvas_state.
+
+current group:
+$current_group
+
+Now predict the current group elements: $target_group_elements
