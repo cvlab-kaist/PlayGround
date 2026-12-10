@@ -51,7 +51,7 @@ box edge, blank lines that its renderer hardly shows, and z-orders under which t
 by later artwork. We normalised blank lines, reviewed clipped and overlapping text by hand, made
 1,508 element edits in 1,045 designs (text, font, font size, position, z-order) in an interactive
 editor, refitted every text box to its rendered ink, gave every element an explicit z-order, and
-re-rendered every design. See the [repository README](https://github.com/cvlab-kaist/PlayGround#curated-crello) for the details.
+re-rendered every design.
 
 ## License
 
