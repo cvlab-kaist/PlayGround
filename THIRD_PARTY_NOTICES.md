@@ -15,7 +15,7 @@ Data and models that are used but not included:
 | What | Source | License |
 |---|---|---|
 | Designs (curated, see README) and `inference/common/crello_features.json` (the feature schema) | [cyberagent/crello](https://huggingface.co/datasets/cyberagent/crello) 4.0.0 | [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/); the original templates come from [create.vista.com](https://create.vista.com) and their use is subject to the [VistaCreate License Agreements](https://create.vista.com/faq/legal/licensing/license_agreements/) |
-| Fonts, downloaded by the renderer at run time | [cyberagent/opencole](https://huggingface.co/datasets/cyberagent/opencole) | see the dataset card |
+| Fonts, downloaded at run time | [cyberagent/opencole](https://huggingface.co/datasets/cyberagent/opencole) (renderer), [cyberagent/crello](https://huggingface.co/datasets/cyberagent/crello) 5.1.0 (evaluation) | see the dataset cards |
 | Base model | [Qwen/Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | Apache-2.0 |
 
 ## microsoft/elem2design -- MIT License

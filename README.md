@@ -103,6 +103,20 @@ done
 Each design is written to `<out-dir>/<index>_<design_id>/` (`final.png`, `prediction.txt`, and
 per-turn prompts, candidates and judge decisions under `turn_NN/`).
 
+## Evaluation
+
+```bash
+python evaluation/vlm_eval.py --run runs/ours        # VLM-based: six criteria scored by GPT-5
+python evaluation/rule_metrics.py --run runs/ours    # rule-based: Val, Ove, Ali, IoU, IOPR, ARD, T.Occ, Rea
+```
+
+`vlm_eval.py` sends each `final.png` with its design intention to `gpt-5-2025-08-07`, which scores
+six criteria from 1 to 5 using the prompt in `evaluation/prompts/vlm_eval.txt`: layout composition,
+typography, visible element presentation, color harmony, visual style coherence and design intention
+alignment. Typography is averaged only over designs that contain text. `rule_metrics.py` compares
+each `prediction.txt` with the curated test designs. Results are written to
+`<run>/vlm_eval/summary.json` and `<run>/rule_metrics.json`.
+
 ## Retriever
 
 Produces `test_top5_references.json` (already included in the data).

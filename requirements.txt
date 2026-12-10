@@ -20,6 +20,10 @@ skia-python==144.0.post2
 langchain==0.2.11
 langchain-core==0.2.23
 pydantic==2.11.3
+# judge, annotation and evaluation (OpenAI API)
+openai==2.44.0
+# evaluation (rule-based metrics)
+opencv-python==4.11.0.86
 # planner server
 fastapi==0.141.1
 uvicorn==0.52.3
