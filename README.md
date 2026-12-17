@@ -13,7 +13,7 @@
 
 <p align="center">KAIST&nbsp;AI<br><sub>† Corresponding author</sub></p>
 
-<h3 align="center">arXiv 2026</h3>
+<h3 align="center">ICLR 2027</h3>
 
 <h3 align="center">
   <a href="https://arxiv.org/abs/2610.18865">Paper</a> |
