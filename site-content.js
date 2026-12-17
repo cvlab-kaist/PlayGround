@@ -38,7 +38,7 @@ window.SITE_CONFIG = {
 ],
   "affiliations": "KAIST AI",
   "authorNotes": "†: Corresponding Author",
-  "venue": "arXiv 2026",
+  "venue": "ICLR 2027",
   "paperUrl": "",
   "codeUrl": "https://github.com/cvlab-kaist/PlayGround/tree/main",
   "citationComment": "Draft citation. Author names are supplied; final publication metadata is pending.",
